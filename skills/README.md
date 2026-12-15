@@ -1,6 +1,6 @@
 # Skills do RankUp (Code Tools do n8n)
 
-Versão de 14/12/2026. Cada Skill tem três partes para colar no n8n: a descrição da ferramenta, o esquema de entrada (ative "Specify Input Schema" e escolha o modo manual) e o código.
+Cada Skill tem três partes para colar no n8n: a descrição da ferramenta, o esquema de entrada (ative "Specify Input Schema" e escolha o modo manual) e o código.
 
 | Skill | O que faz | Arquivo |
 |---|---|---|

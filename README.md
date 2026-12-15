@@ -70,7 +70,7 @@ A meta de +30 pontos de média não foi atingida: anúncios que já começaram c
 
 ## Como rodar
 
-1. **Importe o workflow** de `n8n/rankup-workflow.json` no n8n (menu Import from File). Para atualizar um workflow que já existe, siga a seção 4 da [documentação técnica](docs/documentacao-tecnica.md).
+1. **Importe o workflow** de `n8n/rankup-workflow.json` no n8n (menu Import from File).
 2. **Crie as credenciais:** Google Sheets OAuth2, Google Gemini e Trello.
 3. **Planilha:** suba `dados/planilha-rankup.xlsx` no Google Drive, abra como Google Sheets e troque o ID da planilha nos nós do Google Sheets.
 4. **Trello:** crie um quadro com as listas A Otimizar, Em revisão e Aprovado. Troque os IDs das listas nos nós `criar_card`, `mover_card`, `aprovar_card` e no código do nó `Planejar sincronização`.
@@ -83,26 +83,17 @@ A meta de +30 pontos de média não foi atingida: anúncios que já começaram c
 ```
 .
 ├── README.md
-├── n8n/
-│   ├── rankup-workflow.json      workflow completo, pronto para importar
-│   └── nos-separados/            nós das Skills e da busca, para colar um a um
+├── n8n/rankup-workflow.json      workflow completo, pronto para importar
 ├── skills/                       código das 3 Skills, com exemplos de entrada e saída
-├── prompt/
-│   ├── prompt-sistema-rankup.md  prompt final do agente
-│   └── versoes-anteriores/       prompt da rodada de 10/12
-├── dados/
-│   ├── planilha-rankup.xlsx      anúncios (antes e depois) e coleta de palavras-chave
-│   ├── anuncios.csv
-│   └── coleta-palavras-chave.csv
+├── prompt/prompt-sistema-rankup.md
+├── dados/planilha-rankup.xlsx    anúncios (antes e depois) e coleta de palavras-chave
 ├── testes/
-│   ├── tabela-de-testes.md       40 cenários planejados
+│   ├── tabela-de-testes.md       40 cenários
 │   └── rodada-10-12.md           resultado da rodada de testes de 10/12
 ├── docs/
-│   ├── documento-do-projeto.md   documento entregue à professora
-│   ├── documentacao-tecnica.md   guia técnico do grupo: nós, Skills e passo a passo
+│   ├── documento-do-projeto.md   problema, arquitetura, testes, segurança e resultados
 │   ├── resultados.md             nota antes e depois de cada anúncio
-│   ├── regras-marketplaces.md    limites, termos proibidos e fórmula da nota
-│   └── roteiro-slides.md         roteiro dos 14 slides e respostas para a banca
+│   └── regras-marketplaces.md    limites, termos proibidos e fórmula da nota
 ├── imagens/                      fluxograma, workflow do n8n, canvas e quadro do Trello
 └── landing/                      landing page com o chat do agente
 ```
@@ -118,7 +109,6 @@ A meta de +30 pontos de média não foi atingida: anúncios que já começaram c
 | [Regras dos marketplaces](docs/regras-marketplaces.md) | Limites, termos proibidos, fórmula da nota e fontes |
 | [Tabela de testes](testes/tabela-de-testes.md) | 40 cenários, incluindo tentativas de burlar o prompt |
 | [Rodada de testes de 10/12](testes/rodada-10-12.md) | 18 cenários executados e o que falhou |
-| [Documentação técnica](docs/documentacao-tecnica.md) | Guia do grupo para montar e ajustar o workflow |
 
 ## Limitações
 

@@ -1,6 +1,6 @@
 # Tabela de testes do RankUp
 
-Atualizada em 14/12/2026. São 40 cenários: os 30 de 10/12, com os SKUs trocados para os da planilha atual (RANK-), e 10 novos para as mudanças de 14/12 (palavras-chave, termos de pesquisa e código do modelo). A exigência é de pelo menos 10 cenários.
+São 40 cenários: caminho feliz, erro, fora do escopo, extração do prompt e tentativas de burlar o prompt.
 
 Status: preencher com OK, Falhou ou Ajustado depois de rodar no agente.
 

@@ -2,7 +2,7 @@
 
 Fonte oficial das regras que o RankUp segue. O prompt de sistema e o código das Skills `validar_regras`, `calcular_nota_seo` e `definir_palavras_chave` copiam daqui. Se uma regra mudar, ela muda primeiro neste arquivo.
 
-Grupo 8 · Projeto final do bootcamp de Martech e IA · Atualizado em 14/12/2026
+Grupo 8 · Projeto final do bootcamp de Martech e IA
 
 ---
 

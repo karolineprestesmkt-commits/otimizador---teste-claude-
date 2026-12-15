@@ -49,4 +49,4 @@ A meta de +30 pontos de média não foi atingida. Anúncios que já começaram c
 | AN-028 | RANK-015 | Mercado Livre | 63 | 93 | +30 | 192 | 54 | Aprovado |
 | AN-030 | RANK-025 | Mercado Livre | 68 | 94 | +26 | 46 | 43 | Aprovado |
 
-Os dados completos estão em [dados/anuncios.csv](../dados/anuncios.csv) e [dados/planilha-rankup.xlsx](../dados/planilha-rankup.xlsx).
+Os dados completos estão em [dados/planilha-rankup.xlsx](../dados/planilha-rankup.xlsx).
