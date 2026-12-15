@@ -77,7 +77,7 @@ O arquivo `n8n/rankup-workflow.json` é o workflow completo e final. Para atuali
 1. Abra o arquivo num bloco de notas e copie tudo (Ctrl+A, Ctrl+C).
 2. No n8n, abra o workflow, clique numa área vazia, selecione todos os nós (Ctrl+A) e apague (Delete).
 3. Cole (Ctrl+V) e salve.
-4. Confira se o link do nó Chat da analista termina em `f46baca9-e5bb-42e0-805e-f54d8f3619fa`.
+4. Confira se o link do nó Chat da analista termina em `478d7e69-562c-4321-946f-c6fefe70ea6e`.
 5. Confira se nenhum nó ficou com triângulo vermelho. Se ficar, abra o nó e escolha a credencial na lista.
 6. Não use Import from File: ele cria um workflow novo, com outro link de chat e outro ID (a buscar_anuncio e a sincronizar_trello chamam o próprio workflow pelo ID).
 7. Teste numa sessão nova do chat: "rank 2", depois "sincroniza o Trello".

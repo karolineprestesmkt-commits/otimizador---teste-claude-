@@ -10,7 +10,7 @@ n8n · Gemini · Google Sheets · Trello · JavaScript
 | --- | --- |
 | Planilha de anúncios (antes e depois) | [Abrir no Google Sheets](https://docs.google.com/spreadsheets/d/1RV8P4FwnouX7nL63dvLkt5f5KAEd1AC0Kn8GTXuMfSk/edit?gid=57593998#gid=57593998) |
 | Quadro do Trello | [Abrir no Trello](https://trello.com/b/1Y2s6rpi/rankup-otimizador-de-anuncios) |
-| Chat do agente | [Abrir o chat](https://rankup.app.n8n.cloud/webhook/f46baca9-e5bb-42e0-805e-f54d8f3619fa/chat) |
+| Chat do agente | [Abrir o chat](https://rankup.app.n8n.cloud/webhook/478d7e69-562c-4321-946f-c6fefe70ea6e/chat) |
 | Landing page | [inserir link] (código em [landing/](landing/)) |
 | Vídeo da demo | [inserir link] |
 | Slides | [inserir link] |
