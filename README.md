@@ -95,6 +95,7 @@ A meta de +30 pontos de média não foi atingida: anúncios que já começaram c
 │   ├── resultados.md             nota antes e depois de cada anúncio
 │   └── regras-marketplaces.md    limites, termos proibidos e fórmula da nota
 ├── imagens/                      fluxograma, workflow do n8n, canvas e quadro do Trello
+│   └── landing-page/             prints da landing page
 └── landing/                      landing page com o chat do agente
 ```
 
