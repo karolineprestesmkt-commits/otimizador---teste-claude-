@@ -36,6 +36,10 @@ Uma loja de utilidades domésticas tem cerca de 200 anúncios com títulos fraco
 
 ![Quadro do Trello com as colunas A otimizar, Em revisão e Aprovado](imagens/trello-quadro.png)
 
+## O workflow no n8n
+
+![Workflow do RankUp no n8n: o agente com 13 ferramentas, a busca e a sincronização com o Trello](imagens/workflow-n8n.png)
+
 ## Resultados
 
 | Indicador | Antes | Com o RankUp | Meta |
@@ -99,7 +103,7 @@ A meta de +30 pontos de média não foi atingida: anúncios que já começaram c
 │   ├── resultados.md             nota antes e depois de cada anúncio
 │   ├── regras-marketplaces.md    limites, termos proibidos e fórmula da nota
 │   └── roteiro-slides.md         roteiro dos 14 slides e respostas para a banca
-├── imagens/                      fluxograma, canvas e quadro do Trello
+├── imagens/                      fluxograma, workflow do n8n, canvas e quadro do Trello
 └── landing/                      landing page com o chat do agente
 ```
 
