@@ -10,7 +10,7 @@ Nossa regra de projeto é simples: o prompt orienta, o código garante. Nota, co
 
 ## Problema e persona
 
-Uma loja de utilidades domésticas tem cerca de 200 anúncios com títulos fracos, sem palavra-chave e fora das regras de cada marketplace. Reescrever um a um consome semanas, e um anúncio fora da regra pode ser pausado.
+Uma loja de utilidades domésticas tem muitos anúncios com títulos fracos, sem palavra-chave e fora das regras de cada marketplace. Reescrever um a um consome semanas, e um anúncio fora da regra pode ser pausado.
 
 **Persona:** a analista de e-commerce que mantém os anúncios. Ela lida com regras diferentes em cada marketplace, limites de caracteres que mudam e pouco tempo para revisar texto por texto.
 

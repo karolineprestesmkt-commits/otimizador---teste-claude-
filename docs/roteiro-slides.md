@@ -10,7 +10,7 @@ Até 6 linhas por slide. O que está em [colchetes] depende da rodada final dos 
 - Grupo 8: [nomes]
 
 **2. O problema**
-- 200 anúncios com títulos fracos, sem palavra-chave e fora das regras
+- Muitos anúncios com títulos fracos, sem palavra-chave e fora das regras
 - Reescrever um a um consome semanas
 - Anúncio fora da regra pode ser pausado
 

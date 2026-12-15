@@ -21,7 +21,7 @@ n8n · Gemini · Google Sheets · Trello · JavaScript
 
 ## O problema
 
-Uma loja de utilidades domésticas tem cerca de 200 anúncios com títulos fracos, sem palavra-chave e fora das regras de cada marketplace. Reescrever um a um leva semanas, e um anúncio fora da regra pode ser pausado.
+Uma loja de utilidades domésticas tem muitos anúncios com títulos fracos, sem palavra-chave e fora das regras de cada marketplace. Reescrever um a um leva semanas, e um anúncio fora da regra pode ser pausado.
 
 ![Canvas de marketing do RankUp: problema, persona, dor, objetivo e métricas de sucesso](imagens/canvas-marketing.png)
 
