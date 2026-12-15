@@ -1,6 +1,6 @@
 # RankUp: documento do projeto
 
-Grupo 8 · Projeto final do bootcamp de Martech e IA · 15/12/2026
+Grupo 8, projeto final do bootcamp de Martech e IA, 15/12/2026
 
 ## Resumo
 
@@ -22,8 +22,8 @@ O objetivo é auditar cada anúncio, dar uma nota de qualidade e gerar uma vers�
 
 | Critério de sucesso | Meta | Como medimos |
 | --- | --- | --- |
-| Textos dentro dos limites | 100% | A validar\_regras confere cada versão nova antes de gravar: 60 caracteres no Mercado Livre, 75 na Amazon |
-| Ganho da nota SEO | Média sobe 30 pontos ou mais | A calcular\_nota\_seo mede antes e depois, com as mesmas palavras-chave e a mesma ficha |
+| Textos dentro dos limites | 100% | A validar_regras confere cada versão nova antes de gravar: 60 caracteres no Mercado Livre, 75 na Amazon |
+| Ganho da nota SEO | Média sobe 30 pontos ou mais | A calcular_nota_seo mede antes e depois, com as mesmas palavras-chave e a mesma ficha |
 | Nenhuma característica inventada | 0 casos | O texto só usa dados da ficha técnica; a analista confere na revisão do Trello |
 
 Os resultados medidos estão na seção Resultados.
@@ -38,19 +38,19 @@ A analista fala com o agente; o agente chama as Skills para medir e validar, gra
 
 | Ferramenta | Tipo de nó | O que faz |
 | --- | --- | --- |
-| buscar\_anuncio | Call n8n Workflow Tool | Busca por SKU, ID do anúncio ou nome, com porcentagem de semelhança. Aceita SKU em minúscula, sem traço ou sem zeros (rank2 = RANK-002) |
-| ler\_anuncio | Google Sheets Tool | Lê a linha completa pelo Anuncio\_ID |
-| definir\_palavras\_chave | Code Tool (Skill) | Escolhe as palavras-chave numa base de buscas reais, filtrada pela ficha |
-| calcular\_nota\_seo | Code Tool (Skill) | Dá a nota de 0 a 100 pela rubrica SEO-v4 |
-| validar\_regras | Code Tool (Skill) | Barra texto fora das regras do marketplace |
-| atualizar\_ficha | Google Sheets Tool | Troca a ficha técnica, com confirmação da analista |
-| gravar\_resultado | Google Sheets Tool | Grava a versão otimizada, os termos de pesquisa da Amazon e as notas |
-| atualizar\_status | Google Sheets Tool | Muda o status do anúncio |
-| criar\_anuncio | Google Sheets Tool | Cria a linha de um anúncio novo ou de outro marketplace |
-| criar\_card | Trello Tool | Cria o card em A Otimizar |
-| mover\_card | Trello Tool | Move o card para Em revisão e escreve nele o título novo, a nota antes e depois e o texto otimizado, para a revisão no Trello |
-| aprovar\_card | Trello Tool | Move o card para Aprovado |
-| sincronizar\_trello | Call n8n Workflow Tool | Deixa o Trello igual à planilha quando a analista pede no chat: cria os cards que faltam e move cada um para a coluna do status |
+| buscar_anuncio | Call n8n Workflow Tool | Busca por SKU, ID do anúncio ou nome, com porcentagem de semelhança. Aceita SKU em minúscula, sem traço ou sem zeros (rank2 = RANK-002) |
+| ler_anuncio | Google Sheets Tool | Lê a linha completa pelo Anuncio_ID |
+| definir_palavras_chave | Code Tool (Skill) | Escolhe as palavras-chave numa base de buscas reais, filtrada pela ficha |
+| calcular_nota_seo | Code Tool (Skill) | Dá a nota de 0 a 100 pela rubrica SEO-v4 |
+| validar_regras | Code Tool (Skill) | Barra texto fora das regras do marketplace |
+| atualizar_ficha | Google Sheets Tool | Troca a ficha técnica, com confirmação da analista |
+| gravar_resultado | Google Sheets Tool | Grava a versão otimizada, os termos de pesquisa da Amazon e as notas |
+| atualizar_status | Google Sheets Tool | Muda o status do anúncio |
+| criar_anuncio | Google Sheets Tool | Cria a linha de um anúncio novo ou de outro marketplace |
+| criar_card | Trello Tool | Cria o card em A Otimizar |
+| mover_card | Trello Tool | Move o card para Em revisão e escreve nele o título novo, a nota antes e depois e o texto otimizado, para a revisão no Trello |
+| aprovar_card | Trello Tool | Move o card para Aprovado |
+| sincronizar_trello | Call n8n Workflow Tool | Deixa o Trello igual à planilha quando a analista pede no chat: cria os cards que faltam e move cada um para a coluna do status |
 
 ## O agente por dentro
 
@@ -76,8 +76,8 @@ São cinco fluxos. Os quatro primeiros acontecem na conversa; o quinto mantém o
 | Diagnóstico | A analista manda o SKU ou o nome do produto | Busca, lê o anúncio, define as palavras-chave e calcula a nota antes | Nota atual e os 3 critérios que mais perderam pontos |
 | Otimização | A analista responde sim | Reescreve, valida em até 3 tentativas, calcula a nota depois, grava e move o card | Versão nova na planilha e card em Em revisão |
 | Anúncio novo | A analista pede um anúncio de um produto fora da planilha | Confirma os dados, cria a linha e o card e escreve só com a ficha | Anúncio novo em Em revisão, fora da média de ganho |
-| Aprovação | A analista pede para aprovar | Mostra o resumo e espera APROVAR \[sku\] escrito | Card em Aprovado e status gravado |
-| Sincronização | A analista pede no chat para sincronizar o Trello | Cria os cards que faltam, grava o Card\_Trello\_ID, move cada card para a coluna do status da planilha e atualiza o antes e depois | Toda linha tem seu card, na coluna certa |
+| Aprovação | A analista pede para aprovar | Mostra o resumo e espera APROVAR [sku] escrito | Card em Aprovado e status gravado |
+| Sincronização | A analista pede no chat para sincronizar o Trello | Cria os cards que faltam, grava o Card_Trello_ID, move cada card para a coluna do status da planilha e atualiza o antes e depois | Toda linha tem seu card, na coluna certa |
 
 Quando o marketplace escolhido é diferente do anúncio, o agente pede confirmação e cria uma linha e um card novos para o outro marketplace.
 
@@ -87,19 +87,19 @@ Os dados ficam numa planilha do Google Sheets com três abas. O agente lê e gra
 
 | Aba | Campos principais | O agente |
 | --- | --- | --- |
-| Anuncios | Anuncio\_ID, SKU, Marketplace, Categoria, textos atuais, Ficha\_Tecnica, Palavras\_Chave, Nota\_Antes, textos otimizados, Termos\_Pesquisa, Nota\_Depois, Status, Card\_Trello\_ID | Lê e grava |
-| Coleta\_PC | Palavras-chave coletadas por anúncio, termos descartados e motivo | Não usa; é o registro da pesquisa |
-| Resumo\_Metricas | Média da nota antes e depois | Não usa; calcula o resultado |
+| Anuncios | Anuncio_ID, SKU, Marketplace, Categoria, textos atuais, Ficha_Tecnica, Palavras_Chave, Nota_Antes, textos otimizados, Termos_Pesquisa, Nota_Depois, Status, Card_Trello_ID | Lê e grava |
+| Coleta_PC | Palavras-chave coletadas por anúncio, termos descartados e motivo | Não usa; é o registro da pesquisa |
+| Resumo_Metricas | Média da nota antes e depois | Não usa; calcula o resultado |
 
-**A ficha técnica é a única fonte de verdade.** O agente não escreve nenhuma característica que não esteja nela. Só a analista muda a ficha, pelo chat e com confirmação, e cada mudança sobe a Ficha\_Versao.
+**A ficha técnica é a única fonte de verdade.** O agente não escreve nenhuma característica que não esteja nela. Só a analista muda a ficha, pelo chat e com confirmação, e cada mudança sobe a Ficha_Versao.
 
-**De onde vêm as palavras-chave.** Coletamos os termos no autocomplete da barra de busca do Mercado Livre, em 14/12/2026, para os 14 tipos de produto da base. A Skill definir\_palavras\_chave só aceita um termo se cada palavra dele estiver na ficha técnica ou na categoria; atributo marcado como "Não" na ficha não conta. A coleta na Amazon foi bloqueada, então as linhas da Amazon usam a base do Mercado Livre, marcadas para conferência.
+**De onde vêm as palavras-chave.** Coletamos os termos no autocomplete da barra de busca do Mercado Livre, em 14/12/2026, para os 14 tipos de produto da base. A Skill definir_palavras_chave só aceita um termo se cada palavra dele estiver na ficha técnica ou na categoria; atributo marcado como "Não" na ficha não conta. A coleta na Amazon foi bloqueada, então as linhas da Amazon usam a base do Mercado Livre, marcadas para conferência.
 
 As palavras-chave são definidas antes da nota antes e não mudam até a nota depois. Assim o agente não escolhe a palavra pela qual ele mesmo vai ser avaliado.
 
 ## Nota SEO
 
-A nota vai de 0 a 100 e é calculada pela Skill calcular\_nota\_seo, nunca pela IA. Usamos uma matriz por marketplace (rubrica SEO-v4), para que os dois tenham a mesma chance de chegar a 100 mesmo com limites e recursos diferentes.
+A nota vai de 0 a 100 e é calculada pela Skill calcular_nota_seo, nunca pela IA. Usamos uma matriz por marketplace (rubrica SEO-v4), para que os dois tenham a mesma chance de chegar a 100 mesmo com limites e recursos diferentes.
 
 | Critério | Mercado Livre | Amazon |
 | --- | --- | --- |
@@ -116,7 +116,7 @@ Regras que valem nos dois marketplaces:
 - Nenhum ponto vem de tamanho de texto ou de quantidade de palavras-chave; repetição tira pontos.
 - O título só conta até o limite do marketplace.
 - Código do produto, número do modelo e nome de linha não contam pontos. Quem compra utilidade doméstica busca pelo tipo de produto e pelos atributos de uso.
-- A conformidade é tudo ou nada e usa as mesmas regras da validar\_regras.
+- A conformidade é tudo ou nada e usa as mesmas regras da validar_regras.
 
 **O que a nota não mede:** a posição na busca, que depende também de conversão, preço, avaliações, fotos e frete. Por isso o agente nunca apresenta a nota como oficial do marketplace nem promete aumento de vendas.
 
@@ -130,7 +130,7 @@ A demo mostra um anúncio do início ao fim, terminando com o registro na planil
 4. A analista responde sim. O agente reescreve, valida, mostra a nota nova e o que mudou.
 5. Abrimos a planilha com o antes e o depois gravados e o Trello com o card em Em revisão, já com o título novo e o antes e depois na descrição.
 
-**Plano B:** vídeo da demo completa gravado antes da apresentação. \[inserir link do vídeo\]
+**Plano B:** vídeo da demo completa gravado antes da apresentação. [inserir link do vídeo]
 
 ## Testes
 
@@ -175,23 +175,23 @@ A maior parte das mudanças corrigiu a régua, não o texto: uma nota que mede e
 
 | Problema encontrado | O que mudamos | Efeito |
 | --- | --- | --- |
-| A nota dava pontos pelo tamanho do título, que a validar\_regras já controla | Tiramos o critério de tamanho (SEO-v2) | Nenhum ponto vem de tamanho de texto |
+| A nota dava pontos pelo tamanho do título, que a validar_regras já controla | Tiramos o critério de tamanho (SEO-v2) | Nenhum ponto vem de tamanho de texto |
 | Um título de 197 caracteres, impossível de publicar, tirava 74 | O critério de termo proibido virou conformidade com as regras, tudo ou nada (SEO-v3) | Anúncio fora da regra deixa de tirar nota alta |
 | Uma régua única tratava igual o Mercado Livre, sem bullets, e a Amazon | Uma matriz de pesos por marketplace (SEO-v4) | Os dois marketplaces podem chegar a 100 |
 | O código EAN de 13 dígitos era lido como telefone | Ajustamos a detecção de telefone nas duas Skills | Texto correto deixou de ser reprovado |
 | O agente dizia que tinha movido o card quando a chamada ao Trello falhava | Regra no prompt: só confirma a ação depois do sucesso da ferramenta | Erro aparece para a analista em vez de ser escondido |
-| O agente escolhia a palavra-chave e depois era avaliado por ela | Palavras-chave de buscas reais e a Skill definir\_palavras\_chave | A nota deixou de ser circular |
+| O agente escolhia a palavra-chave e depois era avaliado por ela | Palavras-chave de buscas reais e a Skill definir_palavras_chave | A nota deixou de ser circular |
 | O código do modelo entrava no título e ganhava pontos | Código, modelo e linha saíram do texto e da nota | O espaço do título vai para atributos que o comprador busca |
 | Faltava o campo de termos de pesquisa da Amazon | Campo novo, validado em até 250 bytes | Sinônimos entram sem poluir o título |
 | O agente respondia como um assistente genérico | Role prompting: especialista em SEO de marketplace | Explica cada mudança pelo ponto de vista do comprador |
 | A busca só achava o produto com o SKU escrito exatamente como na planilha | Busca tolerante a maiúsculas, traço, espaço e zeros à esquerda | rank2, RANK-002 e Rank 02 acham o mesmo produto |
-| Os termos de pesquisa da Amazon apareciam no chat, mas não eram gravados | Coluna Termos\_Pesquisa na gravação do resultado | A versão completa da Amazon fica na planilha |
+| Os termos de pesquisa da Amazon apareciam no chat, mas não eram gravados | Coluna Termos_Pesquisa na gravação do resultado | A versão completa da Amazon fica na planilha |
 | O card do Trello mostrava só o título antigo e um status que ficava desatualizado | Ao mover o card, o agente escreve o título novo, a nota e o texto otimizado; o status fica só na coluna | Quem revisa no Trello vê o antes e o depois sem abrir a planilha |
-| Mudar o status na planilha não movia o card, e rodar a sincronização duplicava cards | Ferramenta sincronizar\_trello, acionada por comando no chat | O Trello fica igual à planilha, sem card duplicado |
+| Mudar o status na planilha não movia o card, e rodar a sincronização duplicava cards | Ferramenta sincronizar_trello, acionada por comando no chat | O Trello fica igual à planilha, sem card duplicado |
 
 ## Resultados
 
-Otimizamos 28 anúncios, 14 no Mercado Livre e 14 na Amazon, e todos ficaram dentro do limite de caracteres. A nota média subiu de 58,6 para 85,8 pontos (+27,2), abaixo da meta de +30. Todas as notas foram medidas pela calcular\_nota\_seo na rubrica SEO-v4, com as mesmas palavras-chave antes e depois (planilha lida em 15/12/2026).
+Otimizamos 28 anúncios, 14 no Mercado Livre e 14 na Amazon, e todos ficaram dentro do limite de caracteres. A nota média subiu de 58,6 para 85,8 pontos (+27,2), abaixo da meta de +30. Todas as notas foram medidas pela calcular_nota_seo na rubrica SEO-v4, com as mesmas palavras-chave antes e depois (planilha lida em 15/12/2026).
 
 | Indicador | Antes | Com o RankUp | Meta |
 | --- | --- | --- | --- |
@@ -199,8 +199,8 @@ Otimizamos 28 anúncios, 14 no Mercado Livre e 14 na Amazon, e todos ficaram den
 | Nota média no Mercado Livre (14 anúncios) | 66,4 | 93,2 (+26,8) |  |
 | Nota média na Amazon (14 anúncios) | 50,7 | 78,3 (+27,6) |  |
 | Títulos dentro do limite | 17 de 28 (61%) | 28 de 28 (100%) | 100% |
-| Características inventadas | não se aplica | \[conferir na revisão\] | 0 casos |
-| Tempo por anúncio | \[medir\] | \[medir\] |  |
+| Características inventadas | não se aplica | [conferir na revisão] | 0 casos |
+| Tempo por anúncio | [medir] | [medir] |  |
 
 **Por que o ganho ficou abaixo de 30.** Quem já começa com nota alta tem pouco espaço para subir: no Mercado Livre a média antes já era 66,4, e o AN-014 começou em 84. Somando todos, o RankUp ocupou 66% do espaço que os anúncios tinham até 100 pontos, e 11 dos 28 subiram 30 pontos ou mais. Os que menos subiram foram o AN-024 (+7) e o AN-014 (+9).
 
@@ -239,4 +239,4 @@ Repositório do projeto: https://github.com/karolineprestesmkt-commits/Otimizado
 | testes/ | Os 40 cenários planejados e a rodada de testes de 10/12 |
 | imagens/ | Fluxograma, canvas e quadro do Trello |
 | landing/ | Landing page com o chat do agente, publicada em https://rankup-ai-otimizador.netlify.app/ |
-| Slides e vídeo da demo | Apresentação e plano B da demo \[inserir link\] |
+| Slides e vídeo da demo | Apresentação e plano B da demo [inserir link] |

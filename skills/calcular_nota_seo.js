@@ -1,22 +1,7 @@
-// ============================================================
-// Skill calcular_nota_seo (Code Tool do n8n)
-// Calcula a nota SEO de 0 a 100. Quem dá a nota é este código, nunca a IA.
-// Rubrica SEO-v4: uma matriz por marketplace (bloco <pontuacao_seo> do prompt).
-//   Mercado Livre: título 25, principal 20, secundárias 10, descrição 20, ficha 15, conformidade 10.
-//   Amazon:        título 20, principal 15, secundárias 10, descrição 15, bullets 15, ficha 15, conformidade 10.
-// Regras de normalização aplicadas no código:
-//   - Nada ganha ponto por tamanho: o título só é avaliado até o limite (60 ML, 75 Amazon); o que passa disso não conta.
-//   - Palavra repetida no título e palavra-chave repetida demais na descrição tiram pontos.
-//   - Mercado Livre não tem bullets: não existe critério de bullets e não há penalidade.
-//   - Título já no limite sem espaço para secundária: a secundária pode estar nos outros campos, sem penalidade.
-//   - Versão 14/12: modelo, código, referência e linha não contam pontos (utilidades domésticas não são buscadas por código).
-// Entrada (JSON): { marketplace, categoria, titulo, bullets, descricao, ficha_tecnica, palavras_chave }
-//   palavras_chave: texto separado por vírgula ou lista. A primeira é a principal. categoria só é registrada.
-// Saída (texto JSON): { nota, marketplace, rubrica_id, pontuacao_obtida, pontuacao_maxima,
-//                       criterios: [{ criterio, pontos, maximo, justificativa }], alertas }
-// ============================================================
+// calcular_nota_seo: dá a nota de 0 a 100 pela rubrica SEO-v4, com uma matriz por marketplace.
+// Entrada: { marketplace, categoria, titulo, bullets, descricao, ficha_tecnica, palavras_chave }
+// Saída: { nota, marketplace, rubrica_id, pontuacao_obtida, pontuacao_maxima, criterios, alertas }
 
-// 1. Lê a entrada.
 const entrada = typeof query === 'string' ? JSON.parse(query) : query;
 const mkBruto = String(entrada.marketplace || '').trim().toLowerCase().replace(/\s+/g, ' ');
 const marketplace = mkBruto === 'mercado livre' || mkBruto === 'mercadolivre' ? 'Mercado Livre' : mkBruto === 'amazon' ? 'Amazon' : String(entrada.marketplace || '').trim();
@@ -32,7 +17,6 @@ palavras = palavras.map(p => p.trim()).filter(p => p);
 const principal = palavras[0] || '';
 const secundarias = palavras.slice(1);
 
-// 2. Configuração.
 const RUBRICA = 'SEO-v4';
 const MATRIZ = {
   'Mercado Livre': { titulo: 25, principal: 20, secundarias: 10, descricao: 20, bullets: 0, ficha: 15, conformidade: 10 },
@@ -51,7 +35,6 @@ const TERMOS_PROIBIDOS = [
 const CHAMADAS = ['possui', 'garanta', 'decore', 'confira', 'aproveite', 'compre', 'leve', 'transforme', 'deixe', 'mantenha', 'ideal para'];
 const STOPWORDS = ['de', 'da', 'do', 'das', 'dos', 'e', 'com', 'para', 'em', 'a', 'o', 'as', 'os', 'ao', 'no', 'na', 'sem', 'por', 'vai', 'livre'];
 
-// 3. Funções de apoio.
 const normalizar = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const contar = s => Array.from(s).length;
 const arred = n => Math.round(n * 10) / 10;
@@ -91,7 +74,6 @@ const alertas = [];
 const add = (criterio, maximo, fracao, justificativa) => criterios.push({ criterio, pontos: arred(maximo * Math.max(0, Math.min(1, fracao))), maximo, justificativa });
 if (contar(titulo) > limite) alertas.push(`Título com ${contar(titulo)} caracteres: só os primeiros ${limite} contam na nota.`);
 
-// 4. Leitura da ficha técnica.
 // As fichas chegam em vários formatos: "Marca: Nadir", "- Marca: Nadir", "Marca<TAB>Nadir",
 // "Nome da marca     Mimo Style" ou uma linha com o rótulo e a linha seguinte com o valor.
 // Este bloco transforma tudo em pares { chave, valor }.
@@ -101,7 +83,6 @@ const CABECALHOS = ['caracteristicas do produto', 'caracteristicas principais', 
 const ROTULOS = ['marca', 'nome da marca', 'linha', 'modelo', 'numero do modelo', 'cor', 'material', 'capacidade', 'tamanho',
   'tipo de produto', 'nome do tipo de produto', 'quantidade de pecas', 'numero de pecas', 'voltagem', 'forma', 'estilo'];
 // Dados que não descrevem o produto para o comprador: não entram na conta.
-// Versão 14/12: modelo, código, referência e linha também saem. Em utilidades domésticas o comprador
 // busca pelo tipo de produto e pelos atributos, não pelo código. Eles vão só na lista de atributos do agente.
 const RUIDO = ['ranking dos mais vendidos', 'asin', 'avaliacoes de clientes', 'pais de origem', 'fabricante', 'numero da peca',
   'numero de pacotes', 'quantidade de itens', 'ano de fabricacao', 'descricao da garantia', 'contagem de unidades', 'formato de venda',
@@ -151,7 +132,7 @@ const marca = parMarca && !/^(generico|generica|generic|outras|outra|sem marca)$
 const outrosAtributos = atributos.filter(a => a.chave !== 'marca' && a.chave !== 'nome da marca' && tokens(a.texto).length <= 6);
 const atributoNoTitulo = a => { const ts = tokens(a.texto); return ts.filter(t => aparece(t, tokensTitulo)).length >= Math.max(1, Math.floor(ts.length / 2)); };
 
-// 5. Estrutura e qualidade do título (ML 25, Amazon 20).
+// Estrutura e qualidade do título (ML 25, Amazon 20).
 // Marca da ficha 25% | atributos da ficha 35% (2 ou mais: cheio; 1: metade) | sem palavra repetida 20% | nome de produto, não frase 20%.
 {
   const partes = [];
@@ -180,7 +161,7 @@ const atributoNoTitulo = a => { const ts = tokens(a.texto); return ts.filter(t =
   }
 }
 
-// 6. Palavra-chave principal (ML 20, Amazon 15). Obrigatória no título para a nota máxima.
+// Palavra-chave principal (ML 20, Amazon 15). Obrigatória no título para a nota máxima.
 // Primeiro terço do título: cheio | resto do título: 60% | só fora do título: 20% | ausente: zero.
 {
   let f = 0, j = 'Sem palavra-chave principal.';
@@ -194,7 +175,7 @@ const atributoNoTitulo = a => { const ts = tokens(a.texto); return ts.filter(t =
   add('Palavra-chave principal', M.principal, f, j);
 }
 
-// 7. Cobertura de palavras-chave secundárias (10).
+// Cobertura de palavras-chave secundárias (10).
 // Metade: secundárias no título (ML: 1 basta; Amazon: 2 bastam). Mais do que isso não soma.
 // Metade: parte das secundárias que aparece nos outros campos (ML: descrição; Amazon: bullets e descrição).
 // Título já no limite (85% ou mais) sem espaço para secundária: vale a presença nos outros campos, sem penalidade.
@@ -213,7 +194,7 @@ const atributoNoTitulo = a => { const ts = tokens(a.texto); return ts.filter(t =
   }
 }
 
-// 8. Qualidade e relevância da descrição (ML 20, Amazon 15).
+// Qualidade e relevância da descrição (ML 20, Amazon 15).
 // Mínimo de 300 caracteres 20% | 2 a 6 parágrafos 20% | principal na descrição 20% | 2 ou mais atributos da ficha 20% | sem repetição artificial 20%.
 {
   if (!descricao) add('Qualidade e relevância da descrição', M.descricao, 0, 'Sem descrição.');
@@ -233,7 +214,7 @@ const atributoNoTitulo = a => { const ts = tokens(a.texto); return ts.filter(t =
   }
 }
 
-// 9. Qualidade e relevância dos bullets (só Amazon, 15). Sem bullets: zero.
+// Qualidade e relevância dos bullets (só Amazon, 15). Sem bullets: zero.
 // 3 a 5 bullets 30% | todos com 10 a 255 caracteres 20% | sem bullet repetido 15% | bullets com atributo da ficha 35% (proporcional).
 if (M.bullets) {
   if (!bullets.length) add('Qualidade e relevância dos bullets', M.bullets, 0, 'Sem bullets (a Amazon pede de 3 a 5).');
@@ -252,7 +233,7 @@ if (M.bullets) {
   }
 }
 
-// 10. Aproveitamento da ficha técnica (15). Parte dos atributos da ficha que aparece no texto avaliado.
+// Aproveitamento da ficha técnica (15). Parte dos atributos da ficha que aparece no texto avaliado.
 {
   let f = 0, j = 'Sem ficha técnica.';
   if (atributos.length) {
@@ -268,7 +249,7 @@ if (M.bullets) {
   add('Aproveitamento da ficha técnica', M.ficha, f, j);
 }
 
-// 11. Conformidade com as regras do marketplace (10). Tudo ou nada, com o título inteiro.
+// Conformidade com as regras do marketplace (10). Tudo ou nada, com o título inteiro.
 // Mesmas regras da validar_regras: o anúncio original também é conferido.
 {
   const REGRAS = {
@@ -313,7 +294,6 @@ if (M.bullets) {
   if (violacoes.length) alertas.push('Texto fora das regras do marketplace: não pode ser publicado assim.');
 }
 
-// 12. Soma.
 const obtida = arred(criterios.reduce((s, k) => s + k.pontos, 0));
 const maxima = criterios.reduce((s, k) => s + k.maximo, 0);
 const nota = Math.round(obtida / maxima * 100);

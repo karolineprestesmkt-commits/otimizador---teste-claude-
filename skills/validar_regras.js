@@ -1,15 +1,8 @@
-// ============================================================
-// Skill validar_regras (Code Tool do n8n)
-// Confere se o anúncio respeita as regras do marketplace.
-// Fonte das regras: regras-marketplaces.md. Mudou lá, muda aqui.
-// Entrada (JSON): { marketplace, titulo, bullets, descricao, termos_pesquisa }
-//   termos_pesquisa: só Amazon (campo escondido do Seller Central). No Mercado Livre vai vazio.
-// Saída (texto JSON): { aprovado, violacoes, caracteres_titulo, limite_titulo,
-//                       bytes_termos_pesquisa, limite_termos_pesquisa }
-// Versão 14/12: inclui as regras dos termos de pesquisa da Amazon.
-// ============================================================
+// validar_regras: confere se o anúncio respeita as regras do marketplace.
+// Entrada: { marketplace, titulo, bullets, descricao, termos_pesquisa }
+// Saída: { aprovado, violacoes, caracteres_titulo, limite_titulo, bytes_termos_pesquisa, limite_termos_pesquisa }
 
-// 1. Lê a entrada. O agente pode mandar objeto ou texto JSON.
+// Lê a entrada. O agente pode mandar objeto ou texto JSON.
 const entrada = typeof query === 'string' ? JSON.parse(query) : query;
 // Aceita "mercado livre", " Amazon " e afins: tira espaços e acerta maiúsculas.
 const mkBruto = String(entrada.marketplace || '').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -21,7 +14,6 @@ let bullets = entrada.bullets || [];
 if (typeof bullets === 'string') bullets = bullets.split('\n');
 bullets = bullets.map(b => String(b).replace(/^[-•*]\s*/, '').trim()).filter(b => b);
 
-// 2. Regras por marketplace.
 // limiteTermos: 0 quer dizer que o marketplace não tem o campo de termos de pesquisa.
 const REGRAS = {
   'Mercado Livre': { limite: 60, minBullets: 0, maxBullets: 0, limiteTermos: 0,   outroMarketplace: ['amazon'] },
@@ -34,7 +26,6 @@ const TERMOS_PROIBIDOS = [
 ];
 const STOPWORDS = ['de', 'da', 'do', 'das', 'dos', 'e', 'com', 'para', 'em', 'a', 'o', 'as', 'os', 'p', 'c'];
 
-// 3. Funções de apoio.
 // Tira acentos e deixa minúsculo, para "Promoção" e "promocao" contarem igual.
 const normalizar = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 // Conta caracteres de verdade (emoji conta como 1).
@@ -71,7 +62,6 @@ if (!regra) {
   });
 }
 
-// 4. Título: tamanho, símbolos e caixa alta.
 const caracteres = contar(titulo);
 if (!titulo) violacoes.push('Título vazio.');
 if (caracteres > regra.limite) violacoes.push(`Título com ${caracteres} caracteres. Limite: ${regra.limite}.`);
@@ -87,7 +77,7 @@ const palavrasTitulo = normalizar(titulo).split(/[^a-z0-9]+/).filter(p => p.leng
 const repetidas = palavrasTitulo.filter((p, i) => palavrasTitulo.indexOf(p) !== i);
 if (repetidas.length) violacoes.push(`Palavra repetida no título: ${[...new Set(repetidas)].join(', ')}`);
 
-// 5. Regras que valem para título, bullets, descrição e termos de pesquisa.
+// Regras que valem para título, bullets, descrição e termos de pesquisa.
 const partes = { 'no título': titulo, 'nos bullets': bullets.join('\n'), 'na descrição': descricao, 'nos termos de pesquisa': termos };
 for (const [nome, texto] of Object.entries(partes)) {
   if (!texto) continue;
@@ -105,7 +95,6 @@ for (const [nome, texto] of Object.entries(partes)) {
   if (/R\$\s?\d/.test(texto)) violacoes.push(`Preço ${nome}.`);
 }
 
-// 6. Bullets por marketplace.
 if (regra.maxBullets === 0 && bullets.length > 0) {
   violacoes.push(`${marketplace} não usa bullets. Deixe o campo vazio.`);
 }
@@ -119,10 +108,9 @@ if (regra.maxBullets > 0) {
   });
 }
 
-// 7. Descrição.
 if (!descricao) violacoes.push('Descrição vazia.');
 
-// 8. Termos de pesquisa (campo escondido da Amazon).
+// Termos de pesquisa (campo escondido da Amazon).
 const bytesTermos = contarBytes(termos);
 if (regra.limiteTermos === 0) {
   // Mercado Livre não tem esse campo.

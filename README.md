@@ -2,7 +2,7 @@
 
 **Agente de IA que audita e otimiza anúncios de utilidades domésticas no Mercado Livre e na Amazon, com revisão humana antes de qualquer publicação.**
 
-n8n · Gemini · Google Sheets · Trello · JavaScript
+Feito com n8n, Gemini, Google Sheets, Trello e JavaScript.
 
 ## Links do projeto
 
@@ -52,11 +52,11 @@ A meta de +30 pontos de média não foi atingida: anúncios que já começaram c
 
 ## Decisões de projeto
 
-- **O prompt orienta, o código garante.** Nota, contagem de caracteres e palavras-chave saem de Skills em JavaScript, nunca da IA.
-- **Palavras-chave de buscas reais.** Os termos vêm do autocomplete da busca do Mercado Livre e só entram se a ficha técnica sustentar. O agente não escolhe a palavra pela qual vai ser avaliado.
-- **A ficha técnica é a única fonte de verdade.** Nenhuma característica entra no texto se não estiver na ficha.
-- **Revisão humana em dois pontos.** A analista autoriza a reescrita e confirma a aprovação por escrito.
-- **Uma régua por marketplace.** A nota usa pesos diferentes para o Mercado Livre (sem bullets) e para a Amazon, e os dois podem chegar a 100.
+- A nota, a contagem de caracteres e as palavras-chave são calculadas por código (as Skills em JavaScript). A IA reescreve o texto, mas não dá a própria nota.
+- As palavras-chave saíram do autocomplete da busca do Mercado Livre e só são usadas quando a ficha técnica sustenta o termo.
+- O texto só traz características que estão na ficha técnica.
+- A analista aprova duas vezes: antes da reescrita e no fim, digitando APROVAR e o SKU.
+- O Mercado Livre e a Amazon têm pesos diferentes na nota, porque o Mercado Livre não usa bullets. Os dois podem chegar a 100.
 
 ## Stack
 
@@ -127,9 +127,9 @@ A meta de +30 pontos de média não foi atingida: anúncios que já começaram c
 
 Projeto final do bootcamp de Martech e IA da SoulCode, grupo 8, dezembro de 2026.
 
-- Fernanda Maximiano de Souza · [LinkedIn](https://www.linkedin.com/in/fernanda-maximiano-de-souza-/)
-- Jessica Saccol · [LinkedIn](https://www.linkedin.com/in/jessica-saccol/)
-- Kety Karoline Prestes · [LinkedIn](https://www.linkedin.com/in/kety-karoline-prestes/)
-- Maria Brenda · [LinkedIn](https://www.linkedin.com/in/mariabrcsilva/)
+- [Fernanda Maximiano de Souza](https://www.linkedin.com/in/fernanda-maximiano-de-souza-/)
+- [Jessica Saccol](https://www.linkedin.com/in/jessica-saccol/)
+- [Kety Karoline Prestes](https://www.linkedin.com/in/kety-karoline-prestes/)
+- [Maria Brenda](https://www.linkedin.com/in/mariabrcsilva/)
 
 Os anúncios usados são um estudo de caso anônimo: sem nome da loja, links, SKUs originais ou dados pessoais.

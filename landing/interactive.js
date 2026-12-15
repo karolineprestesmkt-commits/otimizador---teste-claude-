@@ -13,7 +13,7 @@ for(let i=2;i>=0;i--){
 let h=27+83*i,u=(i-1)*(108+gap*48),v=110+(motion.matches?0:Math.sin(t*.0016+i*.8)*7)-gap*(i-1)*24
 function p(dx,dy,z){let X=u+dx,Y=v+dy,Z=X*sa+z*ca;return [300+X*ca-z*sa,238+Y*cb+Z*sb]}
 let A=p(-48,0,92),B=p(48,0,92),C=p(48,-h,92),D=p(-48,-h,92),E=p(48,0,-92),F=p(48,-h,-92),G=p(-48,-h,-92)
-// Camera looks down on the top faces.
+// A câmera olha as faces de cima dos blocos.
 function face(points,colors,start,end){
 let grad=g.createLinearGradient(...start,...end);colors.forEach((v,j)=>grad.addColorStop(j/(colors.length-1),v))
 g.beginPath();points.forEach(pt=>g.lineTo(...pt));g.closePath();g.fillStyle=grad;g.fill();g.lineJoin='round';g.lineWidth=1.6;g.strokeStyle='#f4afffb0';g.stroke()}

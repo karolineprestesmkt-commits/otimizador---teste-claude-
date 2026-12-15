@@ -1,26 +1,8 @@
-// ============================================================
-// Skill definir_palavras_chave (Code Tool do n8n)
-// Define a palavra-chave principal e até 4 secundárias de um anúncio.
-// Quem escolhe é este código, a partir de uma base de termos de busca reais, nunca a IA.
-//
-// De onde vem a base: autocomplete da barra de busca do Mercado Livre, coletado em 14/12/2026.
-// A Amazon não foi coletada (acesso bloqueado na coleta). Para anúncios da Amazon,
-// a Skill usa a mesma base e devolve um aviso para a equipe conferir na busca da Amazon.
-//
-// Como funciona:
-//   1. Descobre o tipo de produto pelo título, pela categoria e pela ficha.
-//   2. Percorre os termos da base daquele tipo, na ordem (o primeiro que passa é a principal).
-//   3. Um termo só passa se cada palavra dele, fora o tipo de produto, estiver na ficha técnica
-//      ou na categoria. Atributo marcado como "Não" na ficha não conta.
-//   4. "jogo", "kit" e "conjunto" só passam se a ficha tiver 2 peças ou mais.
-//
-// Entrada (JSON): { marketplace, categoria, titulo, ficha_tecnica }
-// Saída (texto JSON): { tipo_produto, principal, secundarias, palavras_chave, descartadas, fonte, avisos }
-//   palavras_chave: texto separado por vírgula, a principal primeiro. É o formato que a
-//   calcular_nota_seo e a coluna Palavras_Chave usam.
-// ============================================================
+// definir_palavras_chave: escolhe a principal e até 4 secundárias numa base de buscas reais do Mercado Livre,
+// e só aceita termos que a ficha técnica sustenta.
+// Entrada: { marketplace, categoria, titulo, ficha_tecnica }
+// Saída: { tipo_produto, principal, secundarias, palavras_chave, descartadas, fonte, avisos }
 
-// 1. Lê a entrada.
 const entrada = typeof query === 'string' ? JSON.parse(query) : query;
 const mkBruto = String(entrada.marketplace || '').trim().toLowerCase().replace(/\s+/g, ' ');
 const marketplace = mkBruto === 'mercado livre' || mkBruto === 'mercadolivre' ? 'Mercado Livre' : mkBruto === 'amazon' ? 'Amazon' : String(entrada.marketplace || '').trim();
@@ -28,7 +10,7 @@ const categoria = String(entrada.categoria || '');
 const titulo = String(entrada.titulo || '');
 const ficha = String(entrada.ficha_tecnica || '');
 
-// 2. Base de termos (autocomplete do Mercado Livre, 14/12/2026).
+// Base de termos (autocomplete do Mercado Livre, 14/12/2026).
 // tipo: palavras que identificam o tipo de produto (todas precisam estar no título, categoria ou ficha).
 // termos: em ordem de prioridade. O primeiro que passar na ficha vira a principal.
 const FONTE = 'Autocomplete da busca do Mercado Livre, coletado em 14/12/2026';
@@ -81,7 +63,6 @@ const DE_CONJUNTO = ['jogo', 'kit', 'conjunto'];
 // Grafias diferentes da mesma coisa.
 const SINONIMOS = { champagne: 'champanhe', inoxidavel: 'inox', pcs: 'pecas', litros: 'litro' };
 
-// 3. Funções de apoio.
 const normalizar = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 // Palavras de um texto. A vírgula fica dentro do número ("6,7" não vira "6" e "7").
 const palavras = s => normalizar(s)
@@ -95,7 +76,7 @@ const igual = (a, b) => a === b
   || (a.length >= 5 && b.length >= 5 && a.slice(0, -1) === b.slice(0, -1));
 const tem = (p, lista) => lista.some(x => igual(p, x));
 
-// 4. Tira da ficha o que está marcado como "Não" ("Com revestimento antiaderente: Não").
+// Tira da ficha o que está marcado como "Não" ("Com revestimento antiaderente: Não").
 const linhas = ficha.split(/\r?\n/).map(l => l.trim());
 const limpas = [];
 for (const l of linhas) {
@@ -111,7 +92,7 @@ for (const m of nf.matchAll(/(\d+)\s*(?:pecas|pcs|unidades|copos|tacas|itens|pc)
 for (const m of nf.matchAll(/(?:pecas|unidades por embalagem|quantidade de embalagens|quantidade)\D{0,6}(\d+)\b/g)) qtds.push(Number(m[1]));
 const conjunto = qtds.some(n => n >= 2);
 
-// 5. Descobre o tipo de produto pelo título: vale o tipo que aparece primeiro no título
+// Descobre o tipo de produto pelo título: vale o tipo que aparece primeiro no título
 // ("Jogo de Panelas ... com Utensílios" é jogo de panelas). Sem tipo no título, procura na ficha e na categoria.
 const palavrasTitulo = palavras(titulo);
 const tipoDe = lista => {
@@ -132,7 +113,6 @@ if (!tipo) {
   });
 }
 
-// 6. Filtra os termos pela ficha.
 const aprovados = [];
 const descartadas = [];
 for (const termo of tipo.termos) {
