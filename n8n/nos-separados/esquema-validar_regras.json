@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "marketplace": {
+      "type": "string",
+      "enum": [
+        "Mercado Livre",
+        "Amazon"
+      ]
+    },
+    "categoria": {
+      "type": "string"
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "bullets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "termos_pesquisa": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "marketplace",
+    "titulo",
+    "descricao"
+  ]
+}
