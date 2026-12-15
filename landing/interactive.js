@@ -27,16 +27,29 @@ new IntersectionObserver(([r])=>{let prev=active;active=r.isIntersecting;if(acti
 motion.onchange=()=>draw(0);draw(0)
 const swipe=q('#swipe'),reveal=q('#reveal')
 function setSplit(v){
-swipe.value=v
-reveal.classList.toggle('whole',v===0||v===100)
-reveal.style.setProperty('--cut',v+'%')
-swipe.setAttribute('aria-valuetext',v+'% original, '+(100-v)+'% otimizado')
-for(const [name,pos] of [['prior',100],['split',50],['later',0]]){
-const button=q('#'+name)
-button.setAttribute('aria-pressed',pos===50?v>0&&v<100:v===pos)
-button.onclick=()=>setSplit(pos)
+ const score=Math.round(42+54*v/100)
+ swipe.value=v
+ reveal.style.setProperty('--tilt',(3.6*v-9).toFixed(3)+'deg')
+ reveal.style.setProperty('--cut',v+'%')
+ q('#points').textContent=score
+ q('#points').style.color='hsl('+(34+120*v/100)+' 92% 74%)'
+ q('#phase').textContent=v===0?'ANTES':v===100?'DEPOIS':'COMPARANDO'
+ swipe.setAttribute('aria-valuetext',score+' de 100 em SEO, '+Math.round(v)+'% otimizado')
 }
+function followPointer(e){
+ const bounds=swipe.getBoundingClientRect()
+ const margin=parseFloat(getComputedStyle(reveal).getPropertyValue("--grip"))
+ setSplit(Math.min(100,Math.max(0,e.clientX-bounds.left<=margin?0:bounds.right-e.clientX<=margin?100:100*(e.clientX-bounds.left)/bounds.width)))
 }
+swipe.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ e.preventDefault()
+ swipe.focus({preventScroll:true})
+ swipe.setPointerCapture(e.pointerId)
+ followPointer(e)
+}
+swipe.onpointermove=e=>{if(swipe.hasPointerCapture(e.pointerId))followPointer(e)}
+swipe.onpointerup=e=>{if(swipe.hasPointerCapture(e.pointerId)){followPointer(e);swipe.releasePointerCapture(e.pointerId)}}
 swipe.oninput=()=>setSplit(Number(swipe.value))
-setSplit(50)
+setSplit(0)
 })()
