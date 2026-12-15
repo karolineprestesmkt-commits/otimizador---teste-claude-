@@ -69,7 +69,7 @@ O prompt de sistema é estruturado em blocos XML: papel, contexto, ferramentas, 
 
 ## Fluxos e integrações
 
-São cinco fluxos. Os quatro primeiros acontecem na conversa; o quinto mantém o Trello alinhado com a planilha, sozinho quando entra uma linha nova ou a pedido da analista no chat.
+São cinco fluxos. Os quatro primeiros acontecem na conversa; o quinto mantém o Trello alinhado com a planilha, a pedido da analista no chat.
 
 | Fluxo | Gatilho | Ação | Resultado |
 | --- | --- | --- | --- |
@@ -77,7 +77,7 @@ São cinco fluxos. Os quatro primeiros acontecem na conversa; o quinto mantém o
 | Otimização | A analista responde sim | Reescreve, valida em até 3 tentativas, calcula a nota depois, grava e move o card | Versão nova na planilha e card em Em revisão |
 | Anúncio novo | A analista pede um anúncio de um produto fora da planilha | Confirma os dados, cria a linha e o card e escreve só com a ficha | Anúncio novo em Em revisão, fora da média de ganho |
 | Aprovação | A analista pede para aprovar | Mostra o resumo e espera APROVAR \[sku\] escrito | Card em Aprovado e status gravado |
-| Sincronização | Linha nova na planilha, ou a analista pede no chat para sincronizar o Trello | Cria os cards que faltam e grava o Card\_Trello\_ID. Pelo chat, também move cada card para a coluna do status da planilha e atualiza o antes e depois | Toda linha tem seu card, na coluna certa |
+| Sincronização | A analista pede no chat para sincronizar o Trello | Cria os cards que faltam, grava o Card\_Trello\_ID, move cada card para a coluna do status da planilha e atualiza o antes e depois | Toda linha tem seu card, na coluna certa |
 
 Quando o marketplace escolhido é diferente do anúncio, o agente pede confirmação e cria uma linha e um card novos para o outro marketplace.
 
