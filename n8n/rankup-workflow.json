@@ -575,8 +575,8 @@
         },
         "updateFields": {
           "idList": "6b1c7c7e3935aef989beb0dc",
-          "description": "={{ '**Anuncio_ID:** ' + $fromAI('anuncio_id', 'Anuncio_ID da linha, ex.: AN-002', 'string') + '\\n\\n**Nota SEO:** ' + ($fromAI('nota_antes', 'Nota ANTES; vazia em anúncio novo', 'string') || 'anúncio novo') + ' → ' + $fromAI('nota_depois', 'Nota DEPOIS da calcular_nota_seo', 'string') + '\\n\\n**Título antes:** ' + ($fromAI('titulo_atual', 'Título atual do anúncio; vazio em anúncio novo', 'string') || '(anúncio novo)') + '\\n\\n**Título otimizado:** ' + $fromAI('titulo_otimizado', 'Título novo, aprovado pela validar_regras', 'string') + ($fromAI('bullets_otimizados', 'Bullets novos, um por linha; vazio no Mercado Livre', 'string') ? '\\n\\n**Bullets:**\\n' + $fromAI('bullets_otimizados', 'Bullets novos, um por linha; vazio no Mercado Livre', 'string') : '') + '\\n\\n**Descrição otimizada:**\\n' + $fromAI('descricao_otimizada', 'Descrição nova', 'string') }}",
-          "name": "={{ $fromAI('sku', 'SKU do anúncio, ex.: RANK-002', 'string') + ' | ' + $fromAI('marketplace', 'Mercado Livre ou Amazon', 'string') + ' | ' + $fromAI('titulo_otimizado', 'Título novo, aprovado pela validar_regras', 'string') }}"
+          "name": "={{ $fromAI('sku', 'SKU do anúncio, ex.: RANK-002', 'string') + ' | ' + $fromAI('marketplace', 'Mercado Livre ou Amazon', 'string') + ' | ' + $fromAI('titulo_otimizado', 'Título novo, aprovado pela validar_regras', 'string') }}",
+          "desc": "={{ '**Anuncio_ID:** ' + $fromAI('anuncio_id', 'Anuncio_ID da linha, ex.: AN-002', 'string') + '\\n\\n**Nota SEO:** ' + ($fromAI('nota_antes', 'Nota ANTES; vazia em anúncio novo', 'string') || 'anúncio novo') + ' → ' + $fromAI('nota_depois', 'Nota DEPOIS da calcular_nota_seo', 'string') + '\\n\\n**Título antes:** ' + ($fromAI('titulo_atual', 'Título atual do anúncio; vazio em anúncio novo', 'string') || '(anúncio novo)') + '\\n\\n**Título otimizado:** ' + $fromAI('titulo_otimizado', 'Título novo, aprovado pela validar_regras', 'string') + ($fromAI('bullets_otimizados', 'Bullets novos, um por linha; vazio no Mercado Livre', 'string') ? '\\n\\n**Bullets:**\\n' + $fromAI('bullets_otimizados', 'Bullets novos, um por linha; vazio no Mercado Livre', 'string') : '') + '\\n\\n**Descrição otimizada:**\\n' + $fromAI('descricao_otimizada', 'Descrição nova', 'string') }}"
         }
       },
       "id": "26e526dd-ffe3-4e5a-9459-a2d46d2b02b0",
@@ -1078,7 +1078,7 @@
         },
         "updateFields": {
           "name": "={{ $json.nome }}",
-          "description": "={{ $json.descricao }}"
+          "desc": "={{ $json.descricao }}"
         }
       },
       "id": "1fb51ea5-115c-4910-ae03-01a8cbccacf5",
