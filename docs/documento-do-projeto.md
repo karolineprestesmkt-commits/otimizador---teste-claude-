@@ -238,5 +238,5 @@ Repositório do projeto: https://github.com/karolineprestesmkt-commits/Otimizado
 | docs/regras-marketplaces.md | Limites, termos proibidos, fórmula da nota e fontes |
 | testes/ | Os 40 cenários planejados e a rodada de testes de 10/12 |
 | imagens/ | Fluxograma, canvas e quadro do Trello |
-| landing/ | Landing page com o chat do agente |
+| landing/ | Landing page com o chat do agente, publicada em https://rankup-ai-otimizador.netlify.app/ |
 | Slides e vídeo da demo | Apresentação e plano B da demo \[inserir link\] |
