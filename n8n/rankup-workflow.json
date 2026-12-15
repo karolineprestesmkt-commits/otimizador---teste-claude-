@@ -574,7 +574,8 @@
           "mode": "id"
         },
         "updateFields": {
-          "idList": "6b1c7c7e3935aef989beb0dc"
+          "idList": "6b1c7c7e3935aef989beb0dc",
+          "description": "={{ 'Anuncio_ID: ' + $fromAI('anuncio_id', 'Anuncio_ID da linha, ex.: AN-002', 'string') + '\\nCategoria: ' + $fromAI('categoria', 'Categoria do anúncio, da coluna Categoria', 'string') + '\\nStatus na planilha: Em revisão' }}"
         }
       },
       "id": "26e526dd-ffe3-4e5a-9459-a2d46d2b02b0",
@@ -601,7 +602,8 @@
           "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('card_trello_id', 'ID do card no Trello, da coluna Card_Trello_ID') }}"
         },
         "updateFields": {
-          "idList": "6b1c7c7e3935aef989beb0dd"
+          "idList": "6b1c7c7e3935aef989beb0dd",
+          "description": "={{ 'Anuncio_ID: ' + $fromAI('anuncio_id', 'Anuncio_ID da linha, ex.: AN-002', 'string') + '\\nCategoria: ' + $fromAI('categoria', 'Categoria do anúncio, da coluna Categoria', 'string') + '\\nStatus na planilha: Aprovado' }}"
         }
       },
       "id": "26e0aa6b-bac6-44b1-97df-650023d94523",
