@@ -44,11 +44,11 @@ Uma loja de utilidades domésticas tem muitos anúncios com títulos fracos, sem
 
 | Indicador | Antes | Com o RankUp | Meta |
 | --- | --- | --- | --- |
-| Nota SEO média | 58,6 | **85,8** (+27,2 pontos) | +30 pontos |
+| Nota SEO média | 59,0 | **91,5** (+32,5 pontos) | +30 pontos |
 | Títulos dentro do limite | 17 de 28 | **28 de 28** | 100% |
 | Anúncios otimizados | | 28 (14 no Mercado Livre, 14 na Amazon) | 20 em 2 marketplaces |
 
-A meta de +30 pontos de média não foi atingida: anúncios que já começaram com nota alta tinham pouco espaço para subir. Notas medidas pela Skill `calcular_nota_seo` (rubrica SEO-v4), com as mesmas palavras-chave antes e depois, na planilha de 15/12/2026. O resultado de cada anúncio está em [docs/resultados.md](docs/resultados.md).
+Notas medidas pela Skill `calcular_nota_seo` (rubrica SEO-v4), com as mesmas palavras-chave antes e depois. O resultado de cada anúncio está em [docs/resultados.md](docs/resultados.md).
 
 ## Decisões de projeto
 

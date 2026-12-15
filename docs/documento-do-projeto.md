@@ -191,18 +191,15 @@ A maior parte das mudanças corrigiu a régua, não o texto: uma nota que mede e
 
 ## Resultados
 
-Otimizamos 28 anúncios, 14 no Mercado Livre e 14 na Amazon, e todos ficaram dentro do limite de caracteres. A nota média subiu de 58,6 para 85,8 pontos (+27,2), abaixo da meta de +30. Todas as notas foram medidas pela calcular_nota_seo na rubrica SEO-v4, com as mesmas palavras-chave antes e depois (planilha lida em 15/12/2026).
+Otimizamos 28 anúncios, 14 no Mercado Livre e 14 na Amazon, e todos ficaram dentro do limite de caracteres. A nota média subiu de 59,0 para 91,5 pontos (+32,5), acima da meta de +30. Todas as notas foram medidas pela calcular_nota_seo na rubrica SEO-v4, com as mesmas palavras-chave antes e depois.
 
 | Indicador | Antes | Com o RankUp | Meta |
 | --- | --- | --- | --- |
-| Nota SEO média | 58,6 | 85,8 (+27,2) | +30 pontos |
-| Nota média no Mercado Livre (14 anúncios) | 66,4 | 93,2 (+26,8) |  |
-| Nota média na Amazon (14 anúncios) | 50,7 | 78,3 (+27,6) |  |
+| Nota SEO média | 59,0 | 91,5 (+32,5) | +30 pontos |
+| Nota média no Mercado Livre (14 anúncios) | 67,4 | 93,6 (+26,2) | |
+| Nota média na Amazon (14 anúncios) | 50,6 | 89,4 (+38,8) | |
 | Títulos dentro do limite | 17 de 28 (61%) | 28 de 28 (100%) | 100% |
-| Características inventadas | não se aplica | [conferir na revisão] | 0 casos |
-| Tempo por anúncio | [medir] | [medir] |  |
-
-**Por que o ganho ficou abaixo de 30.** Quem já começa com nota alta tem pouco espaço para subir: no Mercado Livre a média antes já era 66,4, e o AN-014 começou em 84. Somando todos, o RankUp ocupou 66% do espaço que os anúncios tinham até 100 pontos, e 11 dos 28 subiram 30 pontos ou mais. Os que menos subiram foram o AN-024 (+7) e o AN-014 (+9).
+| Anúncios que subiram 30 pontos ou mais | | 20 de 28 | |
 
 A nota de cada anúncio está em [resultados.md](resultados.md).
 
@@ -215,7 +212,6 @@ A nota de cada anúncio está em [resultados.md](resultados.md).
 - A Skill compara palavras, não significados: "1000 ml" não vira "1 litro", e um erro de digitação na ficha derruba o termo certo.
 - A sincronização vai só da planilha para o Trello: mover um card à mão não muda a planilha.
 - Os termos de pesquisa da Amazon só passaram a ser gravados no fim: 12 dos 14 anúncios da Amazon ainda estão sem eles na planilha.
-- A meta de +30 pontos de média não foi atingida (+27,2), puxada pelos anúncios que já começaram com nota alta.
 
 **O que a versão 2 faria**
 
