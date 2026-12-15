@@ -27,7 +27,7 @@ Regra de ouro do projeto: **o prompt orienta, o código garante.** Nota, contage
 | Rubrica gravada como SEO-v4 | Descrição do Rubrica_ID no gravar_resultado | O nó ainda dizia SEO-v2 |
 | Card do Trello com o antes e o depois | mover_card | O card mostrava só o título antigo e um status que ficava desatualizado |
 | Ferramenta nova sincronizar_trello | Ramo novo no workflow e prompt | A analista pede no chat e o Trello fica igual à planilha: cria os cards que faltam e move cada um para a coluna do status |
-| Botão "Rodar uma vez (atualizar cards otimizados)" | Gatilho manual | Atualiza de uma vez os cards que já estavam otimizados |
+| Saíram o gatilho automático "Linha nova na planilha" e os botões manuais de sincronização | Workflow | A sincronizar_trello faz o mesmo pelo chat, sem consultar a planilha a cada minuto |
 | Modelo do agente | Nó Gemini | `models/gemini-3.1-flash-lite` |
 
 ---
@@ -84,9 +84,7 @@ O arquivo `n8n/rankup-workflow.json` é o workflow completo e final. Para atuali
 
 Se algo der errado, volte pelo histórico do workflow (ícone de relógio).
 
-**Gatilhos manuais, para rodar uma vez quando precisar:**
-- Rodar uma vez (cards que faltam): cria card para linhas sem Card_Trello_ID.
-- Rodar uma vez (atualizar cards otimizados): reescreve nome e descrição dos cards já otimizados.
+**Sincronização:** não há mais gatilho automático nem botões manuais. Para criar os cards que faltam, mover os cards para a coluna do status e atualizar o antes e depois, a analista escreve "sincroniza o Trello" no chat.
 
 ---
 
