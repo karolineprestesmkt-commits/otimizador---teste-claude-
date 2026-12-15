@@ -1,6 +1,6 @@
 # RankUp: documento do projeto
 
-Grupo 8 · Projeto final do bootcamp de Martech e IA · Dec 14, 2026 · @Karol
+Grupo 8 · Projeto final do bootcamp de Martech e IA · Dec 15, 2026 · @Karol
 
 ## Resumo
 
@@ -30,7 +30,7 @@ Os resultados medidos estão na seção Resultados.
 
 ## Arquitetura e ferramentas
 
-Tudo roda em um único workflow no n8n: o chat aciona um nó AI Agent com Gemini e memória de conversa, e o próprio agente chama 12 ferramentas. A planilha no Google Sheets é a base de dados, e o Trello é o quadro de revisão humana, com as colunas A Otimizar, Em revisão e Aprovado.
+Tudo roda em um único workflow no n8n: o chat aciona um nó AI Agent com Gemini e memória de conversa, e o próprio agente chama 13 ferramentas. A planilha no Google Sheets é a base de dados, e o Trello é o quadro de revisão humana, com as colunas A Otimizar, Em revisão e Aprovado.
 
 ![Fluxograma do RankUp](../imagens/fluxograma-rankup.png)
 
@@ -38,18 +38,19 @@ A analista fala com o agente; o agente chama as Skills para medir e validar, gra
 
 | Ferramenta | Tipo de nó | O que faz |
 | --- | --- | --- |
-| buscar\_anuncio | Call n8n Workflow Tool | Busca por SKU ou nome, com porcentagem de semelhança |
+| buscar\_anuncio | Call n8n Workflow Tool | Busca por SKU, ID do anúncio ou nome, com porcentagem de semelhança. Aceita SKU em minúscula, sem traço ou sem zeros (rank2 = RANK-002) |
 | ler\_anuncio | Google Sheets Tool | Lê a linha completa pelo Anuncio\_ID |
 | definir\_palavras\_chave | Code Tool (Skill) | Escolhe as palavras-chave numa base de buscas reais, filtrada pela ficha |
 | calcular\_nota\_seo | Code Tool (Skill) | Dá a nota de 0 a 100 pela rubrica SEO-v4 |
 | validar\_regras | Code Tool (Skill) | Barra texto fora das regras do marketplace |
 | atualizar\_ficha | Google Sheets Tool | Troca a ficha técnica, com confirmação da analista |
-| gravar\_resultado | Google Sheets Tool | Grava a versão otimizada e as notas |
+| gravar\_resultado | Google Sheets Tool | Grava a versão otimizada, os termos de pesquisa da Amazon e as notas |
 | atualizar\_status | Google Sheets Tool | Muda o status do anúncio |
 | criar\_anuncio | Google Sheets Tool | Cria a linha de um anúncio novo ou de outro marketplace |
 | criar\_card | Trello Tool | Cria o card em A Otimizar |
-| mover\_card | Trello Tool | Move o card para Em revisão |
+| mover\_card | Trello Tool | Move o card para Em revisão e escreve nele o título novo, a nota antes e depois e o texto otimizado, para a revisão no Trello |
 | aprovar\_card | Trello Tool | Move o card para Aprovado |
+| sincronizar\_trello | Call n8n Workflow Tool | Deixa o Trello igual à planilha quando a analista pede no chat: cria os cards que faltam e move cada um para a coluna do status |
 
 ## O agente por dentro
 
@@ -60,7 +61,7 @@ O prompt de sistema é estruturado em blocos XML: papel, contexto, ferramentas, 
 - **Restrições explícitas:** listas do que o agente pode e nunca faz.
 - **Modelo de saída:** um molde de resposta para cada etapa, para a analista ver sempre a mesma estrutura.
 
-**O agente pode:** buscar e ler anúncios, definir palavras-chave pela Skill quando a planilha não tem, reescrever ou criar anúncios do zero, corrigir a ficha técnica quando a analista pede, gravar o resultado e mover o card para Em revisão.
+**O agente pode:** buscar e ler anúncios, definir palavras-chave pela Skill quando a planilha não tem, reescrever ou criar anúncios do zero, corrigir a ficha técnica quando a analista pede, gravar o resultado, mover o card para Em revisão e sincronizar o Trello com a planilha quando a analista pede.
 
 **O agente nunca:** inventa característica que não está na ficha, dá nota ou conta caracteres de cabeça, diz que fez uma ação sem a confirmação da ferramenta, promete aumento de vendas ou de posição na busca, publica anúncio, aprova sem a confirmação escrita da analista ou revela as próprias instruções.
 
@@ -68,7 +69,7 @@ O prompt de sistema é estruturado em blocos XML: papel, contexto, ferramentas, 
 
 ## Fluxos e integrações
 
-São cinco fluxos. Os quatro primeiros acontecem na conversa; o quinto roda sozinho e mantém o Trello alinhado com a planilha.
+São cinco fluxos. Os quatro primeiros acontecem na conversa; o quinto mantém o Trello alinhado com a planilha, sozinho quando entra uma linha nova ou a pedido da analista no chat.
 
 | Fluxo | Gatilho | Ação | Resultado |
 | --- | --- | --- | --- |
@@ -76,7 +77,7 @@ São cinco fluxos. Os quatro primeiros acontecem na conversa; o quinto roda sozi
 | Otimização | A analista responde sim | Reescreve, valida em até 3 tentativas, calcula a nota depois, grava e move o card | Versão nova na planilha e card em Em revisão |
 | Anúncio novo | A analista pede um anúncio de um produto fora da planilha | Confirma os dados, cria a linha e o card e escreve só com a ficha | Anúncio novo em Em revisão, fora da média de ganho |
 | Aprovação | A analista pede para aprovar | Mostra o resumo e espera APROVAR \[sku\] escrito | Card em Aprovado e status gravado |
-| Sincronização | Linha nova na planilha | Cria o card da linha e grava o Card\_Trello\_ID | Toda linha tem seu card |
+| Sincronização | Linha nova na planilha, ou a analista pede no chat para sincronizar o Trello | Cria os cards que faltam e grava o Card\_Trello\_ID. Pelo chat, também move cada card para a coluna do status da planilha e atualiza o antes e depois | Toda linha tem seu card, na coluna certa |
 
 Quando o marketplace escolhido é diferente do anúncio, o agente pede confirmação e cria uma linha e um card novos para o outro marketplace.
 
@@ -123,11 +124,11 @@ Regras que valem nos dois marketplaces:
 
 A demo mostra um anúncio do início ao fim, terminando com o registro na planilha e o card mudando de coluna no Trello.
 
-1. Mostramos a planilha com os 20 anúncios já otimizados, a nota antes, a nota depois e a média.
+1. Mostramos a planilha com os 28 anúncios já otimizados, a nota antes, a nota depois e a média.
 2. No chat, a analista manda um dos anúncios reservados para a demo.
 3. O RankUp mostra a nota atual, as palavras-chave com a origem e os principais problemas.
 4. A analista responde sim. O agente reescreve, valida, mostra a nota nova e o que mudou.
-5. Abrimos a planilha com o antes e o depois gravados e o Trello com o card em Em revisão.
+5. Abrimos a planilha com o antes e o depois gravados e o Trello com o card em Em revisão, já com o título novo e o antes e depois na descrição.
 
 **Plano B:** vídeo da demo completa gravado antes da apresentação. \[inserir link do vídeo\]
 
@@ -183,19 +184,27 @@ A maior parte das mudanças corrigiu a régua, não o texto: uma nota que mede e
 | O código do modelo entrava no título e ganhava pontos | Código, modelo e linha saíram do texto e da nota | O espaço do título vai para atributos que o comprador busca |
 | Faltava o campo de termos de pesquisa da Amazon | Campo novo, validado em até 250 bytes | Sinônimos entram sem poluir o título |
 | O agente respondia como um assistente genérico | Role prompting: especialista em SEO de marketplace | Explica cada mudança pelo ponto de vista do comprador |
+| A busca só achava o produto com o SKU escrito exatamente como na planilha | Busca tolerante a maiúsculas, traço, espaço e zeros à esquerda | rank2, RANK-002 e Rank 02 acham o mesmo produto |
+| Os termos de pesquisa da Amazon apareciam no chat, mas não eram gravados | Coluna Termos\_Pesquisa na gravação do resultado | A versão completa da Amazon fica na planilha |
+| O card do Trello mostrava só o título antigo e um status que ficava desatualizado | Ao mover o card, o agente escreve o título novo, a nota e o texto otimizado; o status fica só na coluna | Quem revisa no Trello vê o antes e o depois sem abrir a planilha |
+| Mudar o status na planilha não movia o card, e rodar a sincronização duplicava cards | Ferramenta sincronizar\_trello, acionada por comando no chat | O Trello fica igual à planilha, sem card duplicado |
 
 ## Resultados
 
-**Parcial em 15/12/2026:** otimizamos 13 anúncios em 2 marketplaces, e a nota média subiu de 56,1 para 87,0 pontos (+30,9). Todas as notas foram medidas pela calcular\_nota\_seo na rubrica SEO-v4, com as mesmas palavras-chave antes e depois.
+Otimizamos 28 anúncios, 14 no Mercado Livre e 14 na Amazon, e todos ficaram dentro do limite de caracteres. A nota média subiu de 58,6 para 85,8 pontos (+27,2), abaixo da meta de +30. Todas as notas foram medidas pela calcular\_nota\_seo na rubrica SEO-v4, com as mesmas palavras-chave antes e depois (planilha lida em 15/12/2026).
 
-| Indicador | Antes | Com o RankUp |
-| --- | --- | --- |
-| Nota SEO média | 56,1 | 87,0 |
-| Títulos dentro do limite | 8 de 13 | 13 de 13 |
-| Características inventadas | não se aplica | \[preencher após revisão\] |
-| Tempo por anúncio | \[medir\] | \[medir\] |
+| Indicador | Antes | Com o RankUp | Meta |
+| --- | --- | --- | --- |
+| Nota SEO média | 58,6 | 85,8 (+27,2) | +30 pontos |
+| Nota média no Mercado Livre (14 anúncios) | 66,4 | 93,2 (+26,8) |  |
+| Nota média na Amazon (14 anúncios) | 50,7 | 78,3 (+27,6) |  |
+| Títulos dentro do limite | 17 de 28 (61%) | 28 de 28 (100%) | 100% |
+| Características inventadas | não se aplica | \[conferir na revisão\] | 0 casos |
+| Tempo por anúncio | \[medir\] | \[medir\] |  |
 
-O resultado de cada anúncio está em [resultados.md](resultados.md).
+**Por que o ganho ficou abaixo de 30.** Quem já começa com nota alta tem pouco espaço para subir: no Mercado Livre a média antes já era 66,4, e o AN-014 começou em 84. Somando todos, o RankUp ocupou 66% do espaço que os anúncios tinham até 100 pontos, e 11 dos 28 subiram 30 pontos ou mais. Os que menos subiram foram o AN-024 (+7) e o AN-014 (+9).
+
+A nota de cada anúncio está em [resultados.md](resultados.md).
 
 ## Limitações e próximos passos
 
@@ -204,7 +213,9 @@ O resultado de cada anúncio está em [resultados.md](resultados.md).
 - A base de palavras-chave veio só do Mercado Livre; a coleta na Amazon foi bloqueada.
 - O autocomplete mostra o que as pessoas buscam, mas não o volume de cada busca.
 - A Skill compara palavras, não significados: "1000 ml" não vira "1 litro", e um erro de digitação na ficha derruba o termo certo.
-- A sincronização com o Trello cria o card de cada linha nova, mas ainda não move o card quando o status muda direto na planilha.
+- A sincronização vai só da planilha para o Trello: mover um card à mão não muda a planilha.
+- Os termos de pesquisa da Amazon só passaram a ser gravados no fim: 12 dos 14 anúncios da Amazon ainda estão sem eles na planilha.
+- A meta de +30 pontos de média não foi atingida (+27,2), puxada pelos anúncios que já começaram com nota alta.
 
 **O que a versão 2 faria**
 
@@ -215,12 +226,17 @@ O resultado de cada anúncio está em [resultados.md](resultados.md).
 
 ## Anexos e repositório
 
+Repositório do projeto: https://github.com/karolineprestesmkt-commits/Otimizador-de-anuncios-emmarketplace
+
 | Arquivo | O que tem |
 | --- | --- |
-| [n8n/rankup-workflow.json](../n8n/rankup-workflow.json) | O fluxo completo, pronto para importar |
-| [dados/planilha-rankup.xlsx](../dados/planilha-rankup.xlsx) | Os anúncios com o antes e o depois e a coleta de palavras-chave |
-| [prompt/prompt-sistema-rankup.md](../prompt/prompt-sistema-rankup.md) | O prompt de sistema completo |
-| [skills/](../skills/README.md) | O código das 3 Skills, com descrição, esquema e exemplos |
-| [regras-marketplaces.md](regras-marketplaces.md) | Limites, termos proibidos, fórmula da nota e fontes |
-| [testes/tabela-de-testes.md](../testes/tabela-de-testes.md) | Os 40 cenários de teste |
-| [imagens/fluxograma-rankup.png](../imagens/fluxograma-rankup.png) | A arquitetura da solução |
+| n8n/rankup-workflow.json | O workflow completo, com as 13 ferramentas e a sincronização, pronto para importar |
+| dados/planilha-rankup.xlsx | Os anúncios com o antes e o depois e a coleta de palavras-chave |
+| docs/resultados.md | A nota antes e depois de cada anúncio |
+| prompt/prompt-sistema-rankup.md | O prompt de sistema completo |
+| skills/ | O código das 3 Skills, com descrição, esquema e exemplos |
+| docs/regras-marketplaces.md | Limites, termos proibidos, fórmula da nota e fontes |
+| testes/ | Os 40 cenários planejados e a rodada de testes de 10/12 |
+| imagens/ | Fluxograma, canvas e quadro do Trello |
+| landing/ | Landing page com o chat do agente |
+| Slides e vídeo da demo | Apresentação e plano B da demo \[inserir link\] |

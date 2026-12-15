@@ -31,21 +31,20 @@ Uma loja de utilidades domésticas tem cerca de 200 anúncios com títulos fraco
 2. O RankUp localiza o anúncio, define as palavras-chave a partir de buscas reais e calcula a nota SEO atual, de 0 a 100.
 3. Com o ok da analista, reescreve título, bullets e descrição usando só os dados da ficha técnica.
 4. Valida o texto contra as regras do marketplace, calcula a nota nova e grava o antes e o depois na planilha.
-5. Move o card no Trello para Em revisão. O anúncio só vai para Aprovado quando a analista digita `APROVAR [sku]`.
+5. Move o card no Trello para Em revisão, já com o título novo e o antes e depois na descrição. O anúncio só vai para Aprovado quando a analista digita `APROVAR [sku]`.
+6. Quando a analista escreve "sincroniza o Trello", o agente deixa o quadro igual à planilha: cria os cards que faltam e move cada um para a coluna do status.
 
 ![Quadro do Trello com as colunas A otimizar, Em revisão e Aprovado](imagens/trello-quadro.png)
 
 ## Resultados
 
-> **Parcial em 15/12/2026:** 13 de 20 anúncios otimizados. Atualizar quando a rodada terminar.
+| Indicador | Antes | Com o RankUp | Meta |
+| --- | --- | --- | --- |
+| Nota SEO média | 58,6 | **85,8** (+27,2 pontos) | +30 pontos |
+| Títulos dentro do limite | 17 de 28 | **28 de 28** | 100% |
+| Anúncios otimizados | | 28 (14 no Mercado Livre, 14 na Amazon) | 20 em 2 marketplaces |
 
-| Indicador | Antes | Com o RankUp |
-| --- | --- | --- |
-| Nota SEO média | 56,1 | **87,0** (+30,9 pontos) |
-| Títulos dentro do limite | 8 de 13 | **13 de 13** |
-| Anúncios otimizados | | 13 (6 no Mercado Livre, 7 na Amazon) |
-
-Notas medidas pela Skill `calcular_nota_seo` (rubrica SEO-v4), com as mesmas palavras-chave antes e depois. O resultado de cada anúncio está em [docs/resultados.md](docs/resultados.md).
+A meta de +30 pontos de média não foi atingida: anúncios que já começaram com nota alta tinham pouco espaço para subir. Notas medidas pela Skill `calcular_nota_seo` (rubrica SEO-v4), com as mesmas palavras-chave antes e depois, na planilha de 15/12/2026. O resultado de cada anúncio está em [docs/resultados.md](docs/resultados.md).
 
 ## Decisões de projeto
 
@@ -67,10 +66,10 @@ Notas medidas pela Skill `calcular_nota_seo` (rubrica SEO-v4), com as mesmas pal
 
 ## Como rodar
 
-1. **Importe o workflow** de `n8n/rankup-workflow.json` no n8n (menu Import from File).
+1. **Importe o workflow** de `n8n/rankup-workflow.json` no n8n (menu Import from File). Para atualizar um workflow que já existe, siga a seção 4 da [documentação técnica](docs/documentacao-tecnica.md).
 2. **Crie as credenciais:** Google Sheets OAuth2, Google Sheets Trigger, Google Gemini e Trello.
 3. **Planilha:** suba `dados/planilha-rankup.xlsx` no Google Drive, abra como Google Sheets e troque o ID da planilha nos nós do Google Sheets.
-4. **Trello:** crie um quadro com as listas A Otimizar, Em revisão e Aprovado. Troque os IDs das listas nos nós `criar_card`, `mover_card`, `aprovar_card` e no código do nó `Separar linhas sem card`.
+4. **Trello:** crie um quadro com as listas A Otimizar, Em revisão e Aprovado. Troque os IDs das listas nos nós `criar_card`, `mover_card`, `aprovar_card` e no código dos nós `Separar linhas sem card` e `Planejar sincronização`.
 5. **Busca por nome:** no nó `buscar_anuncio`, aponte o campo Workflow para o ID do workflow importado. Ele chama o próprio workflow.
 6. **Cards iniciais:** rode uma vez o gatilho manual `Rodar uma vez (cards que faltam)` para criar os cards das linhas que já existem.
 7. **Ative o workflow** e abra a URL pública do Chat Trigger.
@@ -120,7 +119,8 @@ Notas medidas pela Skill `calcular_nota_seo` (rubrica SEO-v4), com as mesmas pal
 ## Limitações e próximos passos
 
 - A base de palavras-chave veio só do Mercado Livre. A próxima versão coleta também na Amazon e mede volume de busca.
-- A sincronização cria um card para cada linha nova, mas ainda não move o card quando o status muda direto na planilha.
+- A sincronização vai só da planilha para o Trello: mover um card à mão não muda a planilha.
+- Os termos de pesquisa da Amazon só passaram a ser gravados no fim: 12 dos 14 anúncios da Amazon ainda estão sem eles.
 - A nota mede a qualidade do conteúdo, não a posição na busca, que também depende de preço, avaliações, fotos e frete.
 
 ## Equipe

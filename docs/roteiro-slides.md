@@ -56,10 +56,10 @@ Até 6 linhas por slide. O que está em [colchetes] depende da rodada final dos 
 ## Qualidade
 
 **9. Resultado (mudou)**
-- [20] anúncios em [2] marketplaces
-- Nota média: [antes] → [depois] ([+ pontos])
-- 100% dos títulos dentro do limite: [confirmar na rodada]
-- Planilha antes e depois no repositório
+- 28 anúncios: 14 no Mercado Livre e 14 na Amazon
+- Nota média: 58,6 → 85,8 (+27,2 pontos; meta era +30)
+- Títulos dentro do limite: 17 de 28 → 28 de 28
+- 11 de 28 subiram 30 pontos ou mais
 
 **10. Segurança e revisão humana**
 - Revisão humana antes de qualquer saída
@@ -86,7 +86,7 @@ Até 6 linhas por slide. O que está em [colchetes] depende da rodada final dos 
 - Criar anúncio a partir de foto do produto (ideia da Jéssica)
 
 **14. Obrigado**
-- Repositório: [link]
+- Repositório: github.com/karolineprestesmkt-commits/Otimizador-de-anuncios-emmarketplace
 - Perguntas
 
 ---
@@ -105,5 +105,8 @@ A coleta na Amazon foi bloqueada. Os termos das linhas da Amazon vieram do Merca
 **"Por que tirar o código do produto do título?"**
 Em utilidades domésticas o comprador busca por tipo de produto e atributo de uso, não por código. O código ocupava espaço de um atributo útil. Ele continua na lista de atributos para a publicação.
 
-**Atenção ao comparar com a média antiga**
-A média antes de 11/12 (46) foi medida com muitas linhas sem palavra-chave, o que derrubava a nota antes. Com as palavras-chave novas, a nota antes dos textos atuais fica em torno de 57 no teste local. A média oficial é a que sair do workflow na rodada final, com as notas antes e depois recalculadas juntas.
+**"Vocês bateram a meta de +30 pontos?"**
+Não na média geral: subiu +27,2 (58,6 para 85,8) em 28 anúncios. Quem já começava com nota alta tinha pouco espaço para subir: no Mercado Livre a média antes já era 66,4, e um anúncio começou em 84. 11 dos 28 subiram 30 pontos ou mais, e 100% dos títulos ficaram dentro do limite. Preferimos mostrar o número real a ajustar a régua para bater a meta.
+
+**"E se alguém mover o card no Trello à mão?"**
+A planilha é a fonte da verdade. A sincronização vai da planilha para o Trello, por comando no chat. Mover o card à mão não muda a planilha: a aprovação continua passando pelo APROVAR [sku] no chat. Na versão 2, o Trello também atualiza a planilha.
