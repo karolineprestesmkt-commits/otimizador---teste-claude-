@@ -120,12 +120,17 @@ A meta de +30 pontos de média não foi atingida: anúncios que já começaram c
 | [Rodada de testes de 10/12](testes/rodada-10-12.md) | 18 cenários executados e o que falhou |
 | [Documentação técnica](docs/documentacao-tecnica.md) | Guia do grupo para montar e ajustar o workflow |
 
-## Limitações e próximos passos
+## Limitações
 
-- A base de palavras-chave veio só do Mercado Livre. A próxima versão coleta também na Amazon e mede volume de busca.
 - A sincronização vai só da planilha para o Trello: mover um card à mão não muda a planilha.
 - Os termos de pesquisa da Amazon só passaram a ser gravados no fim: 12 dos 14 anúncios da Amazon ainda estão sem eles.
 - A nota mede a qualidade do conteúdo, não a posição na busca, que também depende de preço, avaliações, fotos e frete.
+
+## O que a versão 2 faria
+
+1. **Anúncio a partir da foto do produto:** menos digitação da ficha técnica (ideia da Jessica)
+2. **Publicar direto no marketplace:** depois do APROVAR, sem copiar e colar o texto
+3. **Medir o efeito real:** visitas e vendas depois de publicado, não só a nota
 
 ## Equipe
 
