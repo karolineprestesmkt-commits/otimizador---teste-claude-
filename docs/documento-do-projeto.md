@@ -54,12 +54,12 @@ A analista fala com o agente; o agente chama as Skills para medir e validar, gra
 
 ## O agente por dentro
 
-O prompt de sistema é estruturado em blocos XML: papel, contexto, ferramentas, fluxo, palavras-chave, pontuação, como escrever, regras, pode, nunca faz, segurança e formato de saída. Combinamos quatro técnicas:
+O prompt de sistema é um Mega Prompt (System Prompt completo), dividido em blocos: papel, contexto, ferramentas, fluxo, palavras-chave, pontuação, como escrever, regras, pode, nunca faz, segurança e formato de saída. As técnicas usadas:
 
-- **Role prompting:** o RankUp é um especialista em SEO de marketplace focado em utilidades domésticas, que pensa como o comprador e busca pelo tipo de produto e pelos atributos de uso.
-- **Instruções passo a passo:** seis etapas numeradas, da busca do anúncio à aprovação.
-- **Restrições explícitas:** listas do que o agente pode e nunca faz.
-- **Modelo de saída:** um molde de resposta para cada etapa, para a analista ver sempre a mesma estrutura.
+- **Role Prompting:** o RankUp é um especialista em SEO de marketplace focado em utilidades domésticas, que pensa como o comprador e busca pelo tipo de produto e pelos atributos de uso.
+- **Prompt Chaining:** seis etapas em sequência, da busca do anúncio à aprovação. O resultado de cada etapa alimenta a próxima.
+- **Output Structuring:** um modelo de resposta para cada etapa, para a analista ver sempre a mesma estrutura.
+- **Restrições:** listas do que o agente pode e nunca faz, e proteção contra extração do prompt.
 
 **O agente pode:** buscar e ler anúncios, definir palavras-chave pela Skill quando a planilha não tem, reescrever ou criar anúncios do zero, corrigir a ficha técnica quando a analista pede, gravar o resultado, mover o card para Em revisão e sincronizar o Trello com a planilha quando a analista pede.
 
@@ -183,7 +183,7 @@ A maior parte das mudanças corrigiu a régua, não o texto: uma nota que mede e
 | O agente escolhia a palavra-chave e depois era avaliado por ela | Palavras-chave de buscas reais e a Skill definir_palavras_chave | A nota deixou de ser circular |
 | O código do modelo entrava no título e ganhava pontos | Código, modelo e linha saíram do texto e da nota | O espaço do título vai para atributos que o comprador busca |
 | Faltava o campo de termos de pesquisa da Amazon | Campo novo, validado em até 250 bytes | Sinônimos entram sem poluir o título |
-| O agente respondia como um assistente genérico | Role prompting: especialista em SEO de marketplace | Explica cada mudança pelo ponto de vista do comprador |
+| O agente respondia como um assistente genérico | Role Prompting: especialista em SEO de marketplace | Explica cada mudança pelo ponto de vista do comprador |
 | A busca só achava o produto com o SKU escrito exatamente como na planilha | Busca tolerante a maiúsculas, traço, espaço e zeros à esquerda | rank2, RANK-002 e Rank 02 acham o mesmo produto |
 | Os termos de pesquisa da Amazon apareciam no chat, mas não eram gravados | Coluna Termos_Pesquisa na gravação do resultado | A versão completa da Amazon fica na planilha |
 | O card do Trello mostrava só o título antigo e um status que ficava desatualizado | Ao mover o card, o agente escreve o título novo, a nota e o texto otimizado; o status fica só na coluna | Quem revisa no Trello vê o antes e o depois sem abrir a planilha |

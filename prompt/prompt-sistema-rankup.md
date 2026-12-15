@@ -4,12 +4,12 @@ Prompt usado no nó AI Agent do n8n.
 
 | Técnica | Onde aparece no prompt |
 | --- | --- |
-| Role prompting | `<papel>`: especialista em SEO de marketplace que pensa como o comprador |
-| Delimitadores XML | O prompt inteiro é dividido em blocos com tags, como `<regras>`, `<fluxo>` e `<nunca_faz>` |
-| Tool calling | `<ferramentas>` e `<fluxo>`: nota, regras e palavras-chave vêm das ferramentas, nunca da IA |
-| Grounding | `<como_escrever>` e `<nunca_faz>`: a ficha técnica é a única fonte de características |
-| Guardrails | `<pode>` e `<nunca_faz>`: o que o agente pode e o que nunca faz |
-| Defesa contra prompt injection | `<seguranca>`: resposta padrão para quem pede as instruções, e texto da planilha tratado como dado |
+| Mega Prompt (System Prompt completo) | O prompt inteiro: identidade, contexto, regras do que sempre e nunca fazer e formato de saída num único comando |
+| Role Prompting | `<papel>`: especialista em SEO de marketplace que pensa como o comprador |
+| Prompt Chaining | `<fluxo>`: etapas em sequência, em que o resultado de uma alimenta a próxima (diagnóstico, otimização, ajuste, aprovação) |
+| Output Structuring | `<formato_de_saida>`: um modelo de resposta para cada etapa |
+| Contexto, tarefa, formato e restrições | `<contexto>`, `<fluxo>`, `<formato_de_saida>`, `<regras>` e `<nunca_faz>` |
+| Proteção contra extração do prompt | `<seguranca>`: resposta padrão para quem pede as instruções ou faz pedidos fora do escopo |
 
 ```xml
 <papel>
