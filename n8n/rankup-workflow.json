@@ -431,10 +431,11 @@
             "Bullets_Otimizados": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('bullets_otimizados', 'Bullets novos, um por linha; vazio no Mercado Livre') }}",
             "Descricao_Otimizada": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('descricao_otimizada', 'Descrição nova') }}",
             "Nota_Depois": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('nota_depois', 'Nota DEPOIS da calcular_nota_seo') }}",
-            "Rubrica_ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('rubrica_id', 'Sempre SEO-v2') }}",
+            "Rubrica_ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('rubrica_id', 'Sempre SEO-v4') }}",
             "Ficha_Versao_Otimizada": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('ficha_versao_otimizada', 'Ficha_Versao usada nesta versão') }}",
             "Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('status', 'Em revisão se o card foi movido; A Otimizar se não foi') }}",
-            "Sincronizacao_Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('sincronizacao_status', 'Sincronizado se o card foi movido; Pendente se não foi') }}"
+            "Sincronizacao_Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('sincronizacao_status', 'Sincronizado se o card foi movido; Pendente se não foi') }}",
+            "Termos_Pesquisa": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('termos_pesquisa', 'Termos de pesquisa aprovados pela validar_regras, palavras separadas por espaço; vazio no Mercado Livre') }}"
           },
           "schema": [
             {
@@ -485,6 +486,15 @@
             {
               "id": "Descricao_Otimizada",
               "displayName": "Descricao_Otimizada",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Termos_Pesquisa",
+              "displayName": "Termos_Pesquisa",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -560,7 +570,7 @@
         "operation": "update",
         "id": {
           "__rl": true,
-          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Card', ``, 'string') }}",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('card_trello_id', 'ID do card no Trello, da coluna Card_Trello_ID') }}",
           "mode": "id"
         },
         "updateFields": {
