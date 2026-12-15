@@ -83,7 +83,7 @@ Até 6 linhas por slide. O que está em [colchetes] depende da rodada final dos 
 - Base de palavras-chave coletada também na Amazon
 - Volume de busca com o relatório de termos do Seller Central
 - Conferir se a categoria do anúncio está certa
-- Criar anúncio a partir de foto do produto (ideia da Jéssica)
+- Criar anúncio a partir de foto do produto (ideia da Jessica)
 
 **14. Obrigado**
 - Repositório: github.com/karolineprestesmkt-commits/Otimizador-de-anuncios-emmarketplace

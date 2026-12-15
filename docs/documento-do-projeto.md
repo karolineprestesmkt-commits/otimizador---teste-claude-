@@ -1,6 +1,6 @@
 # RankUp: documento do projeto
 
-Grupo 8 · Projeto final do bootcamp de Martech e IA · Dec 15, 2026 · @Karol
+Grupo 8 · Projeto final do bootcamp de Martech e IA · 15/12/2026
 
 ## Resumo
 

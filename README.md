@@ -71,10 +71,10 @@ A meta de +30 pontos de média não foi atingida: anúncios que já começaram c
 ## Como rodar
 
 1. **Importe o workflow** de `n8n/rankup-workflow.json` no n8n (menu Import from File). Para atualizar um workflow que já existe, siga a seção 4 da [documentação técnica](docs/documentacao-tecnica.md).
-2. **Crie as credenciais:** Google Sheets OAuth2, Google Sheets Trigger, Google Gemini e Trello.
+2. **Crie as credenciais:** Google Sheets OAuth2, Google Gemini e Trello.
 3. **Planilha:** suba `dados/planilha-rankup.xlsx` no Google Drive, abra como Google Sheets e troque o ID da planilha nos nós do Google Sheets.
 4. **Trello:** crie um quadro com as listas A Otimizar, Em revisão e Aprovado. Troque os IDs das listas nos nós `criar_card`, `mover_card`, `aprovar_card` e no código do nó `Planejar sincronização`.
-5. **Busca por nome:** no nó `buscar_anuncio`, aponte o campo Workflow para o ID do workflow importado. Ele chama o próprio workflow.
+5. **Busca e sincronização:** nos nós `buscar_anuncio` e `sincronizar_trello`, aponte o campo Workflow para o ID do workflow importado. Os dois chamam o próprio workflow.
 6. **Cards iniciais:** no chat, escreva "sincroniza o Trello". O agente cria os cards das linhas que já existem.
 7. **Ative o workflow** e abra a URL pública do Chat Trigger.
 
