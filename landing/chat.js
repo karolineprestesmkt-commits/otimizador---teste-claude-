@@ -65,11 +65,14 @@ async function send(text){
   const answer=parseReply(await response.text())
   if(!answer)throw Error()
   if(request!==ctrl)return
-  pending.textContent=answer
+  pending.textContent=''
+  answer.replace(/^[ \t]*[*-][ \t]+/gm,'• ').split(/\*\*(.+?)\*\*/g).forEach((part,i)=>{
+   const t=part.replace(/\*\*/g,'')
+   if(i%2){const b=document.createElement('strong');b.textContent=t;pending.append(b)}else pending.append(t)})
   const copy=document.createElement('button')
   copy.type='button'
   copy.textContent='Copiar resposta'
-  copy.onclick=async()=>{try{await navigator.clipboard.writeText(answer);copy.textContent='Copiado ✓'}catch{copy.textContent='Selecione e copie o texto'}}
+  copy.onclick=async()=>{try{await navigator.clipboard.writeText(answer.replace(/\*\*/g,''));copy.textContent='Copiado ✓'}catch{copy.textContent='Selecione e copie o texto'}}
   pending.append(document.createElement('br'),copy)
  }catch{
   if(request!==ctrl)return
